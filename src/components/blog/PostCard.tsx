@@ -44,13 +44,17 @@ export function PostCard({
   return (
     <article
       lang={langConfig.langAttr}
-      className="group flex flex-col h-full rounded-2xl border border-border/70 bg-card/60 backdrop-blur-xs hover:border-foreground/30 hover:bg-card/95 hover:shadow-lg transition-all duration-300 overflow-hidden"
+      className="group relative flex flex-col h-full rounded-2xl border border-border/75 bg-[var(--paper-cream)] paper-cutout hover:border-[#1b365d]/40 hover:-translate-y-0.5 hover:bg-card transition-all duration-300"
     >
+      <span
+        aria-hidden="true"
+        className="paper-pin absolute left-1/2 -top-1 z-20 -translate-x-1/2"
+      />
       {/* 16:9 Cover Image or Placeholder Container */}
       <Link
         href={`/blog/${post.slug}`}
         prefetch={true}
-        className="relative block overflow-hidden border-b border-border/60 bg-muted/20"
+        className="relative block overflow-hidden rounded-t-2xl border-b border-dashed border-border/70 bg-muted/20"
       >
         <BlogCoverImage
           src={post.coverImage}

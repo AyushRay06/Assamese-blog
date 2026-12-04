@@ -1,34 +1,73 @@
-import Link from "next/link";
+"use client";
+
+import * as React from "react";
+import PushpinTearFooter from "@/components/ui/pushpin-tear-footer";
 import { VisitorTracker } from "@/components/visitor-counter/VisitorTracker";
-import { FooterVisitorBadge } from "@/components/visitor-counter/FooterVisitorBadge";
 
 export function PublicFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto border-t border-border/40 py-8 transition-colors">
+    <>
       <VisitorTracker />
-      <div className="container mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-          <p className="text-xs text-muted-foreground font-mono">
-            Surajit Borkotokey &bull; Department of Mathematics, Dibrugarh University
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4 text-xs text-muted-foreground font-mono">
-            <FooterVisitorBadge />
-            <span>&bull;</span>
-            <Link
-              href="/blog"
-              className="transition-colors hover:text-foreground"
-            >
-              Blogs
-            </Link>
-            <span>&bull;</span>
-            <span>&copy; {currentYear}</span>
-          </div>
-        </div>
-      </div>
-    </footer>
+      <PushpinTearFooter
+        brand="Prof. Surajit Borkotokey"
+        name="Prof. Surajit Borkotokey"
+        logoHref="/"
+        logo={
+          <span
+            style={{
+              fontSize: "1.1em",
+              fontWeight: 600,
+              letterSpacing: "-0.03em",
+            }}
+          >
+            SB
+          </span>
+        }
+        sheet="#1b365d"
+        paper="#f7f5ee"
+        sheetInk="#ffffff"
+        paperInk="#1b365d"
+        seed={7}
+        height="min(80svh, 640px)"
+        email=""
+        newsletter={null}
+        status={{
+          label: "Department of Mathematics · Dibrugarh University",
+          href: "/#contact",
+        }}
+        mark=""
+        timeZone=""
+        socials={[]}
+        columns={[
+          {
+            title: "sections",
+            links: [
+              { label: "Home", href: "/" },
+              { label: "Research", href: "/#research" },
+              { label: "Fellowships", href: "/#fellowships" },
+            ],
+            cta: null,
+          },
+          {
+            title: "archive",
+            links: [
+              { label: "Blogs", href: "/blog" },
+              { label: "Subscribe", href: "/#subscribe" },
+              { label: "Contact", href: "/#contact" },
+            ],
+            cta: null,
+          },
+        ]}
+        chat={null}
+        sideLinks={[]}
+        copyright={`© ${currentYear} Surajit Borkotokey`}
+        credit=""
+        handle={{ label: "Blogs", href: "/blog" }}
+      />
+    </>
   );
 }
+
 export default PublicFooter;

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Drawer } from "@lucasmarkes/hairline/react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 interface Specialization {
   title: string;
@@ -43,48 +44,24 @@ export function ResearchSection() {
   return (
     <section id="research" className="relative py-16 sm:py-24">
       <div className="container mx-auto max-w-5xl px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="max-w-3xl space-y-3 mb-12 sm:mb-16">
-          <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-            Areas of Specialization &bull; Research
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
-            Research &amp; Mathematical Focus
-          </h2>
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Specializing in applied mathematics, cooperative game theory, network games, fuzzy sets, and aggregation operators. Connecting foundational mathematical theory with applications in networks, multicriteria decision making, social choice, and biological/communication networks.
-          </p>
-        </div>
-
-        {/* 2-Column Grid: Specialization list on Left, Drawer Figure on Right */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: 7 Areas of Specialization */}
-          <div className="space-y-6 lg:col-span-7">
-            <div className="grid grid-cols-1 gap-3.5 sm:gap-4 sm:grid-cols-2">
-              {SPECIALIZATIONS.map((spec, i) => (
-                <div
-                  key={i}
-                  className="group p-4 sm:p-4.5 rounded-xl border border-border/70 bg-card/60 backdrop-blur-xs transition-all hover:border-foreground/30 hover:bg-card shadow-2xs space-y-1.5"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded select-none font-semibold">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="font-heading text-sm sm:text-base font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">
-                      {spec.title}
-                    </h3>
-                  </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed pl-0.5">
-                    {spec.description}
-                  </p>
-                </div>
-              ))}
+        {/* Asymmetric Editorial Spread: Left Sticky Intro + Drawer Figure, Right Pinned Notes */}
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Section Header + Drawer Figure */}
+          <ScrollReveal direction="left" className="lg:col-span-5 lg:sticky lg:top-24 space-y-8">
+            <div className="space-y-3">
+              <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                Areas of Specialization &bull; Research
+              </div>
+              <h2 className="font-heading text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
+                Research &amp;{" "}
+                <span className="italic text-[#1b365d]">Mathematical Focus</span>
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Specializing in applied mathematics, cooperative game theory, network games, fuzzy sets, and aggregation operators. Connecting foundational mathematical theory with applications in networks, multicriteria decision making, social choice, and biological/communication networks.
+              </p>
             </div>
-          </div>
 
-          {/* Right Column: Drawer Figure (Free-standing, pure figure) */}
-          <div className="flex flex-col items-center lg:items-end lg:col-span-5 pt-4 lg:pt-0">
-            <div className="w-full max-w-[280px] sm:max-w-[340px]">
+            <div className="w-full max-w-[260px] sm:max-w-[300px] mx-auto lg:mx-0">
               <div className="relative aspect-[5/4] w-full select-none cursor-pointer">
                 <Drawer
                   intensity={0.7}
@@ -92,6 +69,33 @@ export function ResearchSection() {
                   className="w-full h-full"
                 />
               </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Right Column: 7 Areas of Specialization styled as pinned paper notes */}
+          <div className="lg:col-span-7">
+            <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2">
+              {SPECIALIZATIONS.map((spec, i) => (
+                <ScrollReveal key={i} delay={i * 60}>
+                  <div className="group relative h-full p-4 sm:p-5 rounded-xl border border-border/75 bg-[var(--paper-cream)] paper-cutout-sm transition-all hover:border-[#1b365d]/40 hover:-translate-y-0.5 space-y-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="paper-pin absolute left-1/2 -top-1 z-10 -translate-x-1/2"
+                    />
+                    <div className="flex items-center border-b border-dashed border-border/80 pb-2">
+                      <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground select-none">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-base sm:text-lg font-medium text-foreground leading-snug group-hover:text-[#1b365d] transition-colors">
+                      {spec.title}
+                    </h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      {spec.description}
+                    </p>
+                  </div>
+                </ScrollReveal>
+              ))}
             </div>
           </div>
         </div>

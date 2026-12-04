@@ -3,6 +3,8 @@
 import * as React from "react";
 import { Mail, CheckCircle2, ArrowRight, Loader2, BellRing, Users } from "lucide-react";
 import { toast } from "sonner";
+import { DeckledPaper } from "@/components/ui/DeckledPaper";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 interface NewsletterSectionProps {
   initialSubscriberCount?: number;
@@ -78,33 +80,28 @@ export function NewsletterSection({ initialSubscriberCount = 0 }: NewsletterSect
   };
 
   return (
-    <section id="subscribe" className="relative py-16 sm:py-20">
+    <section id="subscribe" className="relative py-16 sm:py-24">
       <div className="container mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-linear-to-b from-card/90 to-muted/30 p-8 sm:p-12 lg:p-14 shadow-xs">
-          {/* Subtle architectural background grid accents */}
-          <div
-            className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-primary/5 blur-3xl"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -bottom-12 -left-12 h-64 w-64 rounded-full bg-emerald-500/5 blur-3xl"
-            aria-hidden="true"
-          />
-
+        <ScrollReveal>
+          <DeckledPaper
+            tone="forest"
+            scraps={true}
+            contentClassName="p-8 sm:p-12 lg:p-16 paper-grain"
+          >
           <div className="relative mx-auto max-w-2xl text-center space-y-6">
             {/* Top pill badges */}
             <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border/70 bg-background/80 text-[11px] font-mono uppercase tracking-widest text-muted-foreground shadow-xs">
-                <BellRing className="h-3 w-3 text-primary shrink-0" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 bg-white/10 text-[11px] font-mono uppercase tracking-widest text-white/90">
+                <BellRing className="h-3 w-3 text-[#b5cceb] shrink-0" />
                 <span>Publication Alerts &bull; প্ৰকাশনৰ জাননী</span>
               </div>
 
               {/* Live Subscriber Count Badge */}
               <div
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-[11px] font-mono text-emerald-700 dark:text-emerald-300 shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/20 bg-white/10 text-[11px] font-mono text-[#dce8f7]"
                 title="Current active subscribers receiving new essay alerts"
               >
-                <Users className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <Users className="h-3 w-3 text-[#b5cceb] shrink-0" />
                 <span className="font-semibold">{subscriberCount.toLocaleString()}</span>
                 <span>{subscriberCount === 1 ? "Subscriber" : "Subscribers"}</span>
               </div>
@@ -112,53 +109,54 @@ export function NewsletterSection({ initialSubscriberCount = 0 }: NewsletterSect
 
             {/* Heading and subtext */}
             <div className="space-y-3">
-              <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
-                Subscribe to Academic Publications
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight text-white">
+                Subscribe to{" "}
+                <span className="italic text-[#cbdcf2]">Academic Publications</span>
               </h2>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto">
+              <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-xl mx-auto">
                 Get email notifications whenever a new research essay, mathematical reflection, or Assamese cultural narrative is published by Prof. Surajit Borkotokey.
               </p>
             </div>
 
             {/* Subscription Form */}
             {isSubscribed ? (
-              <div className="mx-auto max-w-md rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center space-y-2">
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500 text-white">
+              <div className="mx-auto max-w-md rounded-2xl border border-white/25 bg-white/10 p-6 text-center space-y-2">
+                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1b365d]">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
-                <h3 className="font-heading text-lg font-semibold text-emerald-900 dark:text-emerald-200">
+                <h3 className="font-heading text-lg font-medium text-white">
                   You are subscribed!
                 </h3>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-white/80">
                   You will receive email notifications directly to your inbox whenever a new blog is published.
                 </p>
                 <button
                   type="button"
                   onClick={() => setIsSubscribed(false)}
-                  className="mt-2 text-xs font-mono text-primary underline hover:text-primary/80 cursor-pointer"
+                  className="mt-2 text-xs font-mono text-[#cbdcf2] underline hover:text-white cursor-pointer"
                 >
                   Subscribe another email address
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mx-auto max-w-md space-y-3">
-                <div className="flex flex-col sm:flex-row items-center gap-2">
-                  <div className="relative w-full">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/70" />
+              <form onSubmit={handleSubmit} className="mx-auto max-w-lg space-y-3">
+                <div className="flex flex-col sm:flex-row items-center gap-2.5 rounded-2xl sm:rounded-full border border-white/25 bg-[var(--paper-cream)] paper-grain p-1.5 shadow-sm">
+                  <div className="relative w-full flex-1">
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#1b365d]/60" />
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email address..."
-                      className="w-full rounded-xl border border-border/80 bg-background/90 px-10 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 shadow-xs focus:border-foreground/50 focus:outline-none focus:ring-1 focus:ring-foreground/20 transition-all"
+                      className="w-full rounded-full bg-transparent pl-10 pr-4 py-2.5 text-sm text-[#1b365d] placeholder:text-[#1b365d]/50 focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-foreground text-background px-6 py-3 text-xs font-mono uppercase tracking-wider font-semibold transition-all hover:bg-foreground/90 active:scale-95 disabled:opacity-50 cursor-pointer shadow-xs"
+                    className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2.5 rounded-full bg-[#1b365d] text-white pl-5 pr-2 py-2 text-xs font-mono uppercase tracking-wider font-semibold transition-all hover:bg-[#132744] active:scale-95 disabled:opacity-50 cursor-pointer"
                   >
                     {isSubmitting ? (
                       <>
@@ -168,19 +166,22 @@ export function NewsletterSection({ initialSubscriberCount = 0 }: NewsletterSect
                     ) : (
                       <>
                         <span>Subscribe</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#1b365d]">
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </span>
                       </>
                     )}
                   </button>
                 </div>
 
-                <p className="text-[11px] font-mono text-muted-foreground/70">
+                <p className="text-[11px] font-mono text-white/65">
                   Zero spam &bull; Unsubscribe at any time with 1 click
                 </p>
               </form>
             )}
           </div>
-        </div>
+          </DeckledPaper>
+        </ScrollReveal>
       </div>
     </section>
   );

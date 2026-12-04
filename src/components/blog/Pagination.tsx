@@ -25,12 +25,13 @@ export function Pagination({ currentPage, totalPages, lang, basePath = "/blog" }
     <nav
       role="navigation"
       aria-label="Pagination Navigation"
-      className="mt-12 flex items-center justify-center gap-3 border-t border-border/40 pt-8"
+      className="mt-12 flex items-center justify-center gap-3 border-t border-dashed border-border/70 pt-8"
     >
       <Link
         href={buildUrl(currentPage - 1)}
         className={cn(
           buttonVariants({ variant: "outline", size: "sm" }),
+          "bg-[var(--paper-cream)] border-border/80 hover:border-[#1b365d]/40",
           currentPage <= 1 && "pointer-events-none opacity-50"
         )}
         aria-disabled={currentPage <= 1}
@@ -48,6 +49,7 @@ export function Pagination({ currentPage, totalPages, lang, basePath = "/blog" }
         href={buildUrl(currentPage + 1)}
         className={cn(
           buttonVariants({ variant: "outline", size: "sm" }),
+          "bg-[var(--paper-cream)] border-border/80 hover:border-[#1b365d]/40",
           currentPage >= totalPages && "pointer-events-none opacity-50"
         )}
         aria-disabled={currentPage >= totalPages}

@@ -48,7 +48,7 @@ export function LanguageFilter({
   return (
     <div
       className={cn(
-        "inline-flex w-fit items-center gap-1.5 p-1 rounded-full bg-muted/30 border border-border/60 shadow-2xs",
+        "inline-flex w-fit items-center gap-1.5 p-1 rounded-full bg-[var(--paper-cream)] border border-border/75 paper-cutout-sm",
         className
       )}
     >
@@ -66,7 +66,7 @@ export function LanguageFilter({
             className={cn(
               "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono transition-all",
               isActive
-                ? "bg-foreground text-background font-medium shadow-xs"
+                ? "bg-[#1b365d] text-white font-medium shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -76,7 +76,7 @@ export function LanguageFilter({
                 className={cn(
                   "text-[10px] tabular-nums",
                   isActive
-                    ? "text-background/80"
+                    ? "text-white/80"
                     : "text-muted-foreground/70"
                 )}
               >

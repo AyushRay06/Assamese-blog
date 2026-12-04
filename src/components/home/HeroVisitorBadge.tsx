@@ -43,19 +43,19 @@ export function HeroVisitorBadge({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border/70 bg-card/80 backdrop-blur-xs shadow-2xs text-xs sm:text-sm font-mono text-muted-foreground transition-all hover:border-border hover:text-foreground select-none",
+        "inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground select-none",
         className
       )}
       title="Verified reader & academic visits to this archive"
     >
       <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1b365d]/60 opacity-75" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1b365d]" />
       </span>
-      <span className="font-semibold text-foreground tracking-tight">
+      <span className="font-semibold text-foreground tracking-tight tabular-nums">
         {count.toLocaleString()}
       </span>
-      <span className="text-xs text-muted-foreground/80">
+      <span className="text-muted-foreground/80">
         readers &amp; visitors
       </span>
     </div>
