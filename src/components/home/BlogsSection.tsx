@@ -68,7 +68,7 @@ export async function BlogsSection({ initialPosts, totalCount: propTotalCount }:
                 prefetch={true}
                 className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-card px-6 py-3 text-xs font-mono uppercase tracking-wider text-foreground hover:border-foreground/35 hover:-translate-y-0.5 transition-all active:scale-95 paper-cutout-sm"
               >
-                <span>Browse All Articles ({totalCount || posts.length})</span>
+                <span>Browse All Articles</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
