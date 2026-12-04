@@ -25,6 +25,7 @@ import { cn } from "cn";
 import { BlogPostJsonLd } from "@/components/seo/JsonLd";
 import { TornPaperDivider } from "@/components/ui/TornPaperDivider";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { DeckledPaper } from "@/components/ui/DeckledPaper";
 
 interface PostPageProps {
   params: Promise<{ slug: string }>;
@@ -144,8 +145,8 @@ export default async function SinglePostPage({ params }: PostPageProps) {
       <PublicHeader />
 
       <main className="flex-1">
-        {/* Sheet A: Article Header, Cover & Body */}
-        <section className="paper-sheet-a py-8 sm:py-12">
+        {/* Sheet 1: Pinned Deckled Manuscript on Paper Sheet B */}
+        <section className="paper-sheet-b py-8 sm:py-12">
           <div className="container mx-auto max-w-3xl px-4 sm:px-6">
             {/* Clean Navigation */}
             <nav className="mb-6 flex items-center justify-between text-xs font-mono">
@@ -162,128 +163,143 @@ export default async function SinglePostPage({ params }: PostPageProps) {
               </span>
             </nav>
 
-            {/* Article Header Section */}
-            <ScrollReveal>
-              <header className="mb-8 space-y-4">
-                {/* Meta: Language, Date, Reading time */}
-                <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground font-mono">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-border/75 bg-[var(--paper-cream)] text-foreground font-medium text-[11px]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#1b365d]" />
-                    <span>{langConfig.nativeName}</span>
-                  </span>
-                  <span>&bull;</span>
-                  <time dateTime={post.publishedAt?.toISOString()}>
-                    {publishedDate}
-                  </time>
-                  <span>&bull;</span>
-                  <span>{readingTimeText}</span>
-                </div>
-
-                {/* Post Title */}
-                <h1
-                  lang={langConfig.langAttr}
-                  className={cn(
-                    "font-medium tracking-tight text-foreground leading-[1.22]",
-                    isAssamese
-                      ? "font-assamese text-3xl sm:text-4xl lg:text-[42px]"
-                      : "font-heading text-3xl sm:text-4xl lg:text-[44px]"
-                  )}
-                >
-                  {post.title}
-                </h1>
-
-                {/* Post Subtitle / Excerpt */}
-                {post.excerpt && (
-                  <p
-                    lang={langConfig.langAttr}
-                    className={cn(
-                      "text-base sm:text-lg text-muted-foreground/90 leading-relaxed pt-1",
-                      isAssamese ? "font-assamese" : "font-serif"
-                    )}
-                  >
-                    {post.excerpt}
-                  </p>
-                )}
-
-                {/* Clean Author Byline */}
-                <div className="flex items-center justify-between gap-3 pt-3 border-t border-dashed border-border/70">
-                  <div className="flex items-center gap-3">
-                    <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-[#1b365d]/30">
-                      <Image
-                        src="/images/surajit-borkotokey.jpg"
-                        alt="Prof. Surajit Borkotokey"
-                        fill
-                        sizes="36px"
-                        className="object-cover object-top"
-                      />
-                    </div>
-                    <div>
-                      <span className="text-xs sm:text-sm font-semibold text-foreground">
-                        Prof. Surajit Borkotokey
-                      </span>
-                      <p className="text-[11px] text-muted-foreground">
-                        Professor of Mathematics &bull; Dibrugarh University
-                      </p>
-                    </div>
+            <DeckledPaper
+              tone="cream"
+              pinned={true}
+              scraps={true}
+              contentClassName="paper-grain p-6 sm:p-10 lg:p-12"
+            >
+              {/* Article Header Section */}
+              <ScrollReveal>
+                <header className="mb-8 space-y-4">
+                  {/* Meta: Language, Date, Reading time */}
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground font-mono">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-border/75 bg-background/80 text-foreground font-medium text-[11px]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#1b365d]" />
+                      <span>{langConfig.nativeName}</span>
+                    </span>
+                    <span>&bull;</span>
+                    <time dateTime={post.publishedAt?.toISOString()}>
+                      {publishedDate}
+                    </time>
+                    <span>&bull;</span>
+                    <span>{readingTimeText}</span>
                   </div>
 
-                  {/* Tags */}
-                  {post.tags && post.tags.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag.id}
-                          className="rounded-full border border-border/70 bg-[var(--paper-cream)] px-2.5 py-0.5 text-[11px] font-mono text-muted-foreground"
-                        >
-                          #{tag.name}
-                        </span>
-                      ))}
-                    </div>
+                  {/* Post Title */}
+                  <h1
+                    lang={langConfig.langAttr}
+                    className={cn(
+                      "font-medium tracking-tight text-foreground leading-[1.22]",
+                      isAssamese
+                        ? "font-assamese text-3xl sm:text-4xl lg:text-[42px]"
+                        : "font-heading text-3xl sm:text-4xl lg:text-[44px]"
+                    )}
+                  >
+                    {post.title}
+                  </h1>
+
+                  {/* Post Subtitle / Excerpt */}
+                  {post.excerpt && (
+                    <p
+                      lang={langConfig.langAttr}
+                      className={cn(
+                        "text-base sm:text-lg text-muted-foreground/90 leading-relaxed pt-1",
+                        isAssamese ? "font-assamese" : "font-serif"
+                      )}
+                    >
+                      {post.excerpt}
+                    </p>
                   )}
-                </div>
-              </header>
-            </ScrollReveal>
 
-            {/* Framed Cover Image */}
-            {post.coverImage && (
-              <ScrollReveal delay={80}>
-                <div className="relative mb-10 overflow-hidden rounded-2xl border border-border/80 bg-[var(--paper-cream)] paper-cutout">
-                  <BlogCoverImage
-                    src={post.coverImage}
-                    alt={post.title}
-                    isAssamese={isAssamese}
-                    priority={true}
-                    sizes="(max-width: 768px) 100vw, 840px"
-                    aspectClass="aspect-[16/9]"
-                    className="object-cover"
-                  />
-                </div>
+                  {/* Clean Author Byline */}
+                  <div className="flex items-center justify-between gap-3 pt-3 border-t border-dashed border-border/70">
+                    <div className="flex items-center gap-3">
+                      <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full ring-1 ring-[#1b365d]/30">
+                        <Image
+                          src="/images/surajit-borkotokey.jpg"
+                          alt="Prof. Surajit Borkotokey"
+                          fill
+                          sizes="36px"
+                          className="object-cover object-top"
+                        />
+                      </div>
+                      <div>
+                        <span className="text-xs sm:text-sm font-semibold text-foreground">
+                          Prof. Surajit Borkotokey
+                        </span>
+                        <p className="text-[11px] text-muted-foreground">
+                          Professor of Mathematics &bull; Dibrugarh University
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Tags */}
+                    {post.tags && post.tags.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {post.tags.map((tag) => (
+                          <span
+                            key={tag.id}
+                            className="rounded-full border border-border/70 bg-background/80 px-2.5 py-0.5 text-[11px] font-mono text-muted-foreground"
+                          >
+                            #{tag.name}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </header>
               </ScrollReveal>
-            )}
 
-            {/* Article Body */}
-            <article lang={langConfig.langAttr} className="relative">
-              <ArticleReaderView
-                contentHtml={post.contentHtml}
-                language={langCode}
-                title={post.title}
-                slug={post.slug}
-                initialLikes={post.likes ?? 0}
-              />
-            </article>
+              {/* Framed Cover Image */}
+              {post.coverImage && (
+                <ScrollReveal delay={80}>
+                  <div className="relative mb-10 overflow-hidden rounded-2xl border border-border/80 bg-background/70 paper-cutout-sm">
+                    <BlogCoverImage
+                      src={post.coverImage}
+                      alt={post.title}
+                      isAssamese={isAssamese}
+                      priority={true}
+                      sizes="(max-width: 768px) 100vw, 840px"
+                      aspectClass="aspect-[16/9]"
+                      className="object-cover"
+                    />
+                  </div>
+                </ScrollReveal>
+              )}
 
-            {/* Prominent Reaction & Like Card */}
-            <div className="mt-12">
-              <BlogLikeButton
-                slug={post.slug}
-                initialLikes={post.likes ?? 0}
-                variant="prominent"
-              />
-            </div>
+              {/* Article Body */}
+              <article lang={langConfig.langAttr} className="relative">
+                <ArticleReaderView
+                  contentHtml={post.contentHtml}
+                  language={langCode}
+                  title={post.title}
+                  slug={post.slug}
+                  initialLikes={post.likes ?? 0}
+                />
+              </article>
 
+              {/* Prominent Reaction & Like Card */}
+              <div className="mt-12 pt-8 border-t border-dashed border-border/70">
+                <BlogLikeButton
+                  slug={post.slug}
+                  initialLikes={post.likes ?? 0}
+                  variant="prominent"
+                />
+              </div>
+            </DeckledPaper>
+          </div>
+        </section>
+
+        {/* Torn Paper Seam: Sheet B -> Sheet A */}
+        <TornPaperDivider from="b" to="a" variant={1} />
+
+        {/* Sheet 2: Author Bio & Comments on Paper Sheet A */}
+        <section className="paper-sheet-a py-10 sm:py-14">
+          <div className="container mx-auto max-w-3xl px-4 sm:px-6">
             {/* Author Biography Card */}
             <ScrollReveal>
-              <section className="relative mt-12 p-5 sm:p-6 rounded-2xl border border-border/75 bg-[var(--paper-cream)] paper-cutout-sm">
+              <section className="relative p-5 sm:p-6 rounded-2xl border border-border/75 bg-[var(--paper-cream)] paper-cutout-sm">
                 <span
                   aria-hidden="true"
                   className="paper-pin absolute left-1/2 -top-1 z-10 -translate-x-1/2"
@@ -324,24 +340,24 @@ export default async function SinglePostPage({ params }: PostPageProps) {
                 </div>
               </section>
             </ScrollReveal>
-          </div>
-        </section>
 
-        {/* Torn Paper Seam: Sheet A -> Sheet B */}
-        <TornPaperDivider from="a" to="b" variant={1} />
-
-        {/* Sheet B: Comments, More Writings & Navigation */}
-        <section className="paper-sheet-b py-12 sm:py-16">
-          <div className="container mx-auto max-w-3xl px-4 sm:px-6">
             {/* Interactive Comments & Reader Feedback */}
             <BlogCommentsSection
               slug={post.slug}
               isAssamese={isAssamese}
             />
+          </div>
+        </section>
 
+        {/* Torn Paper Seam: Sheet A -> Sheet B */}
+        <TornPaperDivider from="a" to="b" variant={2} />
+
+        {/* Sheet 3: More Writings & Bottom Navigation on Paper Sheet B */}
+        <section className="paper-sheet-b py-10 sm:py-14">
+          <div className="container mx-auto max-w-3xl px-4 sm:px-6">
             {/* Related / More Writings Section */}
             {relatedPosts && relatedPosts.length > 0 && (
-              <section className="mt-14 pt-10 border-t border-dashed border-border/70">
+              <section className="mb-12">
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-2">
                     <BookOpen className="h-4 w-4 text-[#1b365d]" />
