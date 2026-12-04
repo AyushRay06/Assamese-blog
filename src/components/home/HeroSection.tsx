@@ -14,7 +14,7 @@ export function HeroSection({ posts, visitorCount }: HeroSectionProps) {
   return (
     <section className="relative pt-4 pb-8 sm:pt-6 sm:pb-12 lg:pt-6 lg:pb-14">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 items-center lg:items-end gap-8 lg:grid-cols-12 lg:gap-6">
+        <div className="grid grid-cols-1 items-center lg:items-end gap-8 lg:grid-cols-12 lg:gap-2">
           {/* Column: Academic Persona & Bio */}
           <div className="relative z-10 space-y-4 sm:space-y-5 lg:col-span-7 order-2 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left w-full">
             <div className="space-y-2.5 sm:space-y-3 w-full">
@@ -56,8 +56,8 @@ export function HeroSection({ posts, visitorCount }: HeroSectionProps) {
             <HeroBlogMarquee posts={posts} className="w-full" />
           </div>
 
-          {/* Column: Larger Torn-Paper Cutout Portrait overlapping the marquee & leveled at bottom */}
-          <div className="relative z-20 lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end lg:-ml-14 xl:-ml-16 lg:translate-y-2 xl:translate-y-3 pointer-events-none">
+          {/* Column: Torn-Paper Cutout Portrait leveled at bottom next to the marquee */}
+          <div className="relative z-20 lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end lg:-ml-3 lg:translate-y-2 xl:translate-y-3 pointer-events-none">
             <div className="relative aspect-square w-72 sm:w-[390px] lg:w-[480px] xl:w-[515px] shrink-0 transition-transform duration-300">
               <Image
                 src="/images/surajit-borkotokey-cutout.png"

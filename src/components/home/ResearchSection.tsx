@@ -72,25 +72,19 @@ export function ResearchSection() {
             </div>
           </ScrollReveal>
 
-          {/* Right Column: 7 Areas of Specialization styled as pinned paper notes */}
+          {/* Right Column: 7 Areas of Specialization as clean paper cards */}
           <div className="lg:col-span-7">
             <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2">
               {SPECIALIZATIONS.map((spec, i) => (
                 <ScrollReveal key={i} delay={i * 60}>
-                  <div className="group relative h-full p-4 sm:p-5 rounded-xl border border-border/75 bg-[var(--paper-cream)] paper-cutout-sm transition-all hover:border-[#1b365d]/40 hover:-translate-y-0.5 space-y-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="paper-pin absolute left-1/2 -top-1 z-10 -translate-x-1/2"
-                    />
-                    <div className="flex items-center border-b border-dashed border-border/80 pb-2">
-                      <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground select-none">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                    </div>
+                  <div className="group h-full p-5 rounded-xl border border-border/75 bg-[var(--paper-cream)] paper-cutout-sm transition-all hover:border-[#1b365d]/35 hover:-translate-y-0.5 space-y-2">
+                    <span className="block font-mono text-[11px] tracking-widest text-muted-foreground/75 select-none">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     <h3 className="font-heading text-base sm:text-lg font-medium text-foreground leading-snug group-hover:text-[#1b365d] transition-colors">
                       {spec.title}
                     </h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
+                    <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed">
                       {spec.description}
                     </p>
                   </div>

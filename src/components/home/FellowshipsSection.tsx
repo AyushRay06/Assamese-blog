@@ -86,12 +86,8 @@ export function FellowshipsSection() {
               <span>Visiting Research Fellowships</span>
             </div>
 
-            <div className="relative rounded-2xl border border-border/75 bg-[var(--paper-cream)] p-5 sm:p-7 paper-cutout-sm">
-              <span
-                aria-hidden="true"
-                className="paper-pin absolute left-1/2 -top-1 z-10 -translate-x-1/2"
-              />
-              <div className="divide-y divide-dashed divide-border/80">
+            <div className="rounded-2xl border border-border/75 bg-[var(--paper-cream)] p-5 sm:p-7 paper-cutout-sm">
+              <div className="divide-y divide-border/60">
                 {FELLOWSHIPS.map((f, i) => (
                   <div
                     key={i}
