@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { HeroBlogMarquee, type MarqueePost } from "./HeroBlogMarquee";
 import { HeroVisitorBadge } from "./HeroVisitorBadge";
 
@@ -11,6 +10,35 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ posts, visitorCount }: HeroSectionProps) {
+  const uid = React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  const clipId = `hero-torn-circle-${uid}`;
+
+  // Deterministic hand-torn circular paper rim (outer cream backing + inner photo circle)
+  const { outerCirclePath, innerCirclePath } = React.useMemo(() => {
+    const ptsOuter: string[] = [];
+    const ptsInner: string[] = [];
+    const n = 72;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const noise =
+        Math.sin(a * 7 + 0.4) * 1.3 +
+        Math.cos(a * 13 - 0.8) * 0.9 +
+        Math.sin(a * 23 + 1.7) * 0.5;
+      const rOut = 47.2 + noise;
+      const rIn = 44.2 + noise * 0.65;
+      const xOut = (50 + Math.cos(a) * rOut).toFixed(2);
+      const yOut = (50 + Math.sin(a) * rOut).toFixed(2);
+      const xIn = (50 + Math.cos(a) * rIn).toFixed(2);
+      const yIn = (50 + Math.sin(a) * rIn).toFixed(2);
+      ptsOuter.push(`${i === 0 ? "M" : "L"}${xOut},${yOut}`);
+      ptsInner.push(`${i === 0 ? "M" : "L"}${xIn},${yIn}`);
+    }
+    return {
+      outerCirclePath: ptsOuter.join(" ") + " Z",
+      innerCirclePath: ptsInner.join(" ") + " Z",
+    };
+  }, []);
+
   return (
     <section className="relative pt-4 pb-8 sm:pt-6 sm:pb-12 lg:pt-6 lg:pb-14">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6">
@@ -56,17 +84,46 @@ export function HeroSection({ posts, visitorCount }: HeroSectionProps) {
             <HeroBlogMarquee posts={posts} className="w-full" />
           </div>
 
-          {/* Column: Torn-Paper Cutout Portrait leveled at bottom next to the marquee */}
-          <div className="relative z-20 lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end lg:-ml-3 lg:translate-y-2 xl:translate-y-3 pointer-events-none">
-            <div className="relative aspect-square w-72 sm:w-[390px] lg:w-[480px] xl:w-[515px] shrink-0 transition-transform duration-300">
-              <Image
-                src="/images/surajit-borkotokey-cutout.png"
-                alt="Prof. Surajit Borkotokey - Professor of Mathematics, Dibrugarh University"
-                fill
-                sizes="(max-width: 640px) 288px, (max-width: 1024px) 390px, 515px"
-                className="object-contain object-bottom drop-shadow-[0_16px_26px_rgba(20,32,26,0.18)] drop-shadow-[0_4px_10px_rgba(20,32,26,0.12)]"
-                priority
-              />
+          {/* Column: Circular Torn-Paper Cutout Portrait (with original background) */}
+          <div className="relative z-20 lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
+            <div
+              className="relative aspect-square w-72 sm:w-[360px] lg:w-[410px] xl:w-[440px] shrink-0 transition-transform duration-300 hover:scale-[1.015]"
+              style={{
+                filter:
+                  "drop-shadow(0 14px 24px rgba(18, 28, 45, 0.14)) drop-shadow(0 3px 8px rgba(18, 28, 45, 0.08))",
+              }}
+            >
+              <svg
+                viewBox="0 0 100 100"
+                className="h-full w-full overflow-visible"
+                role="img"
+                aria-label="Prof. Surajit Borkotokey - Professor of Mathematics, Dibrugarh University"
+              >
+                <defs>
+                  <clipPath id={clipId}>
+                    <path d={innerCirclePath} />
+                  </clipPath>
+                </defs>
+
+                {/* Hand-torn circular paper backing matching the marquee sheet */}
+                <path
+                  d={outerCirclePath}
+                  fill="var(--paper-cream)"
+                  stroke="var(--border)"
+                  strokeWidth="0.35"
+                />
+
+                {/* Original portrait with its initial background clipped inside torn circle */}
+                <image
+                  href="/images/surajit-borkotokey-hero.jpg"
+                  x="4"
+                  y="4"
+                  width="92"
+                  height="92"
+                  preserveAspectRatio="xMidYMid slice"
+                  clipPath={`url(#${clipId})`}
+                />
+              </svg>
             </div>
           </div>
         </div>
